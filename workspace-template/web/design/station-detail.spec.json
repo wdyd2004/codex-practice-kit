@@ -1,0 +1,42 @@
+{
+  "screen": "충전소 상세 (#/stations/:id)",
+  "image": "station-detail.png",
+  "frame": { "width": 390, "padding": "20px 16px", "background": "#F5F7F6" },
+  "tokens": {
+    "color": {
+      "brand": "#00A86B",
+      "brandDark": "#008556",
+      "ink": "#1D2433",
+      "muted": "#6B7280",
+      "line": "#E5E7EB",
+      "surface": "#FFFFFF",
+      "statusOkBg": "#E3F6EE", "statusOkText": "#008556",
+      "statusBusyBg": "#FFF4E0", "statusBusyText": "#B26A00",
+      "statusFaultBg": "#FDE8E7", "statusFaultText": "#D93025"
+    },
+    "font": { "family": "-apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" },
+    "radius": { "chip": 999, "card": 12, "hero": 16, "button": 12 }
+  },
+  "layers": [
+    { "name": "back-link", "text": "← 충전소 목록", "fontSize": 14, "color": "muted", "marginBottom": 12 },
+    { "name": "title", "text": "{station.name}", "fontSize": 24, "fontWeight": 700, "color": "ink", "marginBottom": 4 },
+    { "name": "address", "text": "{station.address}", "fontSize": 14, "color": "muted" },
+    { "name": "chips", "gap": 6, "margin": "12px 0 18px",
+      "chip": { "fontSize": 12, "padding": "4px 10px", "radius": "chip", "background": "surface", "border": "1px solid line" },
+      "items": ["{station.open_hours}", "급속 {n} · 완속 {n}", "{층·구역: API에 없음}"] },
+    { "name": "hero", "background": "brand", "color": "#FFFFFF", "radius": "hero", "padding": 18,
+      "left": { "label": "지금 이용 가능", "labelSize": 13, "value": "{available}", "valueSize": 32, "valueWeight": 700, "suffix": "/ {total}대" },
+      "right": { "label": "평균 대기", "labelSize": 13, "value": "{API에 없음}", "valueSize": 20 } },
+    { "name": "section-title", "text": "충전기", "fontSize": 15, "fontWeight": 700, "margin": "22px 0 10px" },
+    { "name": "charger-card", "repeat": "chargers", "background": "surface", "border": "1px solid line", "radius": "card", "padding": 14, "gap": 8,
+      "id": { "fontWeight": 700 }, "meta": { "text": "{type} · {kw}kW", "fontSize": 13, "color": "muted", "marginTop": 2 },
+      "status": { "fontSize": 12, "fontWeight": 700, "padding": "4px 10px", "radius": "chip",
+        "map": { "AVAILABLE": ["이용 가능", "statusOk"], "CHARGING": ["사용 중", "statusBusy"], "FAULT": ["점검 중", "statusFault"] } } },
+    { "name": "section-title", "text": "요금 (kWh당)", "fontSize": 15, "fontWeight": 700, "margin": "22px 0 10px" },
+    { "name": "price-table", "background": "surface", "border": "1px solid line", "radius": "card",
+      "header": { "background": "#FAFAFA", "fontSize": 12, "color": "muted", "text": ["구분", "주간 07~23시 · 심야 23~07시"] },
+      "row": { "padding": "12px 14px", "fontSize": 14, "borderTop": "1px solid line" },
+      "source": "api/src/billing/rate.ts UNIT_PRICE (심야 단가는 굵게)" },
+    { "name": "cta", "text": "이 충전소 예약하기", "background": "brand", "color": "#FFFFFF", "fontSize": 16, "fontWeight": 800, "padding": 16, "radius": "button", "marginTop": 20, "action": "#/reserve?station={id}" }
+  ]
+}

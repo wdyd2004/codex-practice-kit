@@ -1,0 +1,45 @@
+:root {
+  --green: #00a86b;
+  --green-dark: #008556;
+  --ink: #1d2433;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --bg: #f5f7f6;
+  --red: #d93025;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: var(--ink); background: var(--bg); }
+a { color: var(--green-dark); }
+.top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 12px 20px; background: #fff; border-bottom: 1px solid var(--line); }
+.top nav { display: flex; gap: 14px; flex-wrap: wrap; }
+.top nav a { text-decoration: none; color: var(--ink); font-size: 14px; }
+.logo { font-weight: 800; text-decoration: none; color: var(--green-dark); }
+main { padding: 20px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px; max-width: 760px; margin: 0 auto; }
+.card.narrow { max-width: 420px; }
+h1 { font-size: 20px; margin: 0 0 12px; }
+label { display: block; margin: 12px 0; font-size: 14px; color: var(--muted); }
+input, select { display: block; width: 100%; margin-top: 4px; padding: 10px; font-size: 15px; border: 1px solid var(--line); border-radius: 8px; }
+button, .button { display: inline-block; padding: 10px 14px; font-size: 14px; border-radius: 8px; border: 1px solid var(--line); background: #fff; cursor: pointer; text-decoration: none; color: var(--ink); }
+button.primary { background: var(--green); border-color: var(--green); color: #fff; font-weight: 700; }
+.row { display: flex; gap: 8px; }
+.row input { margin: 0; }
+.list { list-style: none; padding: 0; margin: 12px 0; }
+.list li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.station { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+.right { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
+.badge { font-size: 12px; padding: 3px 8px; border-radius: 99px; background: var(--line); }
+.badge.ok { background: #e3f6ee; color: var(--green-dark); }
+.badge.no { background: #fde8e7; color: var(--red); }
+.muted { color: var(--muted); font-size: 14px; }
+.error { color: var(--red); font-size: 14px; }
+.table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.table th, .table td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); }
+.receipt dl { display: grid; grid-template-columns: 110px 1fr; gap: 8px; }
+.receipt dt { color: var(--muted); }
+.receipt .amount { font-size: 20px; font-weight: 800; }
+
+/* 예약 화면 하단 바 */
+.reserve-bar { display: flex; align-items: center; gap: 16px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+.reserve-bar .summary { min-width: 460px; white-space: nowrap; font-size: 13px; color: var(--muted); }
+.reserve-bar button { flex-shrink: 0; }

@@ -1,0 +1,10 @@
+{
+  "name": "ev-web",
+  "private": true,
+  "type": "module",
+  "description": "가상 전기차 충전 서비스 웹 화면 (실습용)",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "start": "node --no-warnings server.ts"
+  }
+}

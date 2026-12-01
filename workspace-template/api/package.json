@@ -1,0 +1,13 @@
+{
+  "name": "ev-api",
+  "private": true,
+  "type": "module",
+  "description": "가상 전기차 충전 서비스 API (실습용)",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "start": "node --no-warnings src/server.ts",
+    "test": "node --no-warnings --test \"test/**/*.test.ts\"",
+    "seed": "node --no-warnings scripts/seed.ts",
+    "db": "node --no-warnings scripts/db.ts"
+  }
+}

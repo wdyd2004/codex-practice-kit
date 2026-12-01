@@ -1,0 +1,12 @@
+# 실습 전용 설정: codex -p ev-practice 로 실행할 때만 덧씌워진다
+sandbox_mode = "workspace-write"
+# 사용량을 아끼려고 추론 강도를 낮춘다 (리허설은 none에서 전 항목 통과)
+model_reasoning_effort = "low"
+
+[sandbox_workspace_write]
+network_access = true
+
+[mcp_servers.playwright]
+command = "npx"
+args = ["-y", "@playwright/mcp@latest"]
+default_tools_approval_mode = "approve"

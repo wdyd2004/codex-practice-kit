@@ -1,0 +1,12 @@
+{
+  "name": "ev-worker",
+  "private": true,
+  "type": "module",
+  "description": "가상 전기차 충전 서비스 배치 작업 (실습용)",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "expire": "node --no-warnings src/jobs/expire-reservations.ts",
+    "failed-chargers": "node --no-warnings src/jobs/failed-chargers.ts",
+    "test": "node --no-warnings --test \"test/**/*.test.ts\""
+  }
+}
